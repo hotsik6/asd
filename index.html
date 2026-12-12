@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Flower From Tomorrow — For Khushi</title>
+  <!-- Tailwind CSS for layout and responsive editorial typography -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter & JetBrains Mono fonts for sharp editorial sans-serif and crisp monospace ASCII rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #181818;
+      color: #edeae4;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Subtle paper-matte grain overlay matching editorial poster print texture */
+    .poster-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0.032;
+      background-image: radial-gradient(#edeae4 0.75px, transparent 0.75px);
+      background-size: 3px 3px;
+    }
+
+    #asciiCanvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .editorial-fade {
+      animation: fadeUp 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pulse-hint {
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .control-btn {
+      border: 1px solid rgba(237, 234, 228, 0.25);
+      background: rgba(24, 24, 24, 0.78);
+      backdrop-filter: blur(6px);
+      color: #edeae4;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .control-btn:hover {
+      border-color: rgba(237, 234, 228, 0.85);
+      background: rgba(237, 234, 228, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .control-btn:active {
+      transform: translateY(0px) scale(0.98);
+    }
+  </style>
+</head>
+<body class="relative w-screen h-screen overflow-hidden bg-[#181818] text-[#edeae4]">
+
+  <!-- High-DPI Real-Time ASCII Canvas -->
+  <canvas id="asciiCanvas" aria-label="Interactive ASCII art of an angel girl offering a blooming flower to Khushi"></canvas>
+
+  <!-- Subtle matte poster texture -->
+  <div class="poster-grain"></div>
+
+  <!-- Minimal Top-Right Controls -->
+  <div class="fixed top-4 right-4 sm:top-7 sm:right-8 z-30 flex items-center gap-2.5">
+    <button
+      id="scatterBtn"
+      type="button"
+      class="control-btn rounded-full px-3.5 py-2 text-[10px] sm:text-[11px] font-medium tracking-[0.18em] uppercase"
+      title="Release floating ASCII petals"
+    >
+      + Scatter Petals
+    </button>
+    <button
+      id="replayBtn"
+      type="button"
+      class="control-btn rounded-full px-3.5 py-2 text-[10px] sm:text-[11px] font-medium tracking-[0.18em] uppercase"
+      title="Replay the flower bloom"
+    >
+      Replay Bloom
+    </button>
+  </div>
+
+  <!-- Interactive Prompt Pill (fades smoothly after first bloom) -->
+  <div
+    id="promptBadge"
+    class="fixed top-5 left-5 sm:top-8 sm:left-10 z-30 pointer-events-none transition-opacity duration-700"
+  >
+    <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full border border-[#edeae4]/20 bg-[#181818]/70 backdrop-blur-sm">
+      <span class="w-1.5 h-1.5 rounded-full bg-[#edeae4] pulse-hint"></span>
+      <span id="promptText" class="text-[10px] sm:text-[11px] font-medium tracking-[0.2em] uppercase text-[#edeae4]/85">
+        Tap anywhere to receive her flower
+      </span>
+    </div>
+  </div>
+
+  <!-- Editorial Bottom-Left Typography Block -->
+  <section
+    class="editorial-fade fixed bottom-5 left-5 right-5 sm:bottom-10 sm:left-10 sm:right-auto md:bottom-12 md:left-12 z-30 max-w-[330px] sm:max-w-[360px] pointer-events-none"
+    aria-label="Dedication message for Khushi"
+  >
+    <div class="rounded-2xl p-3 sm:p-0 bg-[#181818]/65 sm:bg-transparent backdrop-blur-[2px] sm:backdrop-blur-none">
+      <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-[#edeae4]/80 mb-3 sm:mb-4">
+        FOR KHUSHI
+      </p>
+
+      <h1 class="text-[20px] sm:text-[24px] md:text-[26px] font-extrabold tracking-[0.03em] leading-[1.12] uppercase text-[#edeae4] mb-2">
+        A FLOWER FROM TOMORROW
+      </h1>
+
+      <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase text-[#edeae4]/85 mb-3">
+        FROM OUR FUTURE DAUGHTER
+      </p>
+
+      <p class="text-[11.5px] sm:text-[12.5px] font-normal leading-[1.55] text-[#edeae4]/85">
+        Before I even arrive in this world, I already know how lucky I am to have you as my mother. Here is a flower from our future—thank you for all the love, warmth, and light you bring into our lives, Mama.
+      </p>
+
+      <p
+        id="storyCaption"
+        class="mt-3 text-[10px] tracking-[0.16em] uppercase text-[#edeae4]/55 transition-opacity duration-500"
+      >
+        She is holding a bud waiting for you...
+      </p>
+    </div>
+  </section>
+
+  <script>
+    /**
+     * POETIC ASCII ART ENGINE — "A Flower From Tomorrow"
+     * Sculpted monochrome ASCII figure of an angel girl (future daughter)
+     * with articulated feathered wings, expressive profile, flowing hair & drapery,
+     * offering a blooming flower to Khushi.
+     */
+    (function () {
+      const canvas = document.getElementById('asciiCanvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      const promptBadge = document.getElementById('promptBadge');
+      const promptText = document.getElementById('promptText');
+      const storyCaption = document.getElementById('storyCaption');
+      const scatterBtn = document.getElementById('scatterBtn');
+      const replayBtn = document.getElementById('replayBtn');
+
+      // Character density ramp from darkest to brightest
+      const DENSITY_RAMP = ' .:-~^!?7JY5PGB&#@';
+      const RAMP_LEN = DENSITY_RAMP.length;
+
+      const BG_COLOR = '#181818';
+      const FG_RGB = '237, 234, 228'; // #edeae4
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // ASCII Grid Metrics
+      let cellW = 6.6;
+      let cellH = 10.8;
+      let fontSize = 10.2;
+      let cols = 0;
+      let rows = 0;
+
+      // Animation & Interactive Bloom State
+      let isBloomed = false;
+      let bloomProgress = 0;
+      let targetBloom = 0;
+      let pulseTime = 0;
+      let lastTimestamp = performance.now();
+
+      const pointer = {
+        x: -9999,
+        y: -9999,
+        active: false,
+        lastSpawn: 0
+      };
+
+      const ambientDust = [];
+      const floatingPetals = [];
+
+      function hash2D(x, y) {
+        const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function smoothNoise(x, y) {
+        const ix = Math.floor(x);
+        const iy = Math.floor(y);
+        const fx = x - ix;
+        const fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx);
+        const uy = fy * fy * (3 - 2 * fy);
+
+        const a = hash2D(ix, iy);
+        const b = hash2D(ix + 1, iy);
+        const c = hash2D(ix, iy + 1);
+        const d = hash2D(ix + 1, iy + 1);
+
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+
+      function smoothstep(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function sdSegment(px, py, ax, ay, bx, by) {
+        const pax = px - ax;
+        const pay = py - ay;
+        const bax = bx - ax;
+        const bay = by - ay;
+        const h = Math.max(0, Math.min(1, (pax * bax + pay * bay) / (bax * bax + bay * bay + 1e-6)));
+        const dx = pax - bax * h;
+        const dy = pay - bay * h;
+        return Math.sqrt(dx * dx + dy * dy);
+      }
+
+      function sdCircle(px, py, cx, cy, r) {
+        const dx = px - cx;
+        const dy = py - cy;
+        return Math.sqrt(dx * dx + dy * dy) - r;
+      }
+
+      function sdEllipse(px, py, cx, cy, rx, ry, angle) {
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const dx = px - cx;
+        const dy = py - cy;
+        const lx = dx * cos + dy * sin;
+        const ly = -dx * sin + dy * cos;
+        const nx = lx / rx;
+        const ny = ly / ry;
+        return Math.sqrt(nx * nx + ny * ny);
+      }
+
+      /**
+       * Tapered organic feather blade SDF:
+       * Root at (ax, ay), tip at (bx, by), widest near the middle-base, tapering to a soft point.
+       */
+      function sdFeather(px, py, ax, ay, bx, by, baseWidth, curveAmount) {
+        const bax = bx - ax;
+        const bay = by - ay;
+        const lenSq = bax * bax + bay * bay + 1e-6;
+        const len = Math.sqrt(lenSq);
+        const t = Math.max(0, Math.min(1, ((px - ax) * bax + (py - ay) * bay) / lenSq));
+
+        // Perpendicular unit vector for subtle natural feather arch
+        const nx = -bay / len;
+        const ny = bax / len;
+        const bend = Math.sin(t * Math.PI) * curveAmount;
+
+        const cx = ax + bax * t + nx * bend;
+        const cy = ay + bay * t + ny * bend;
+        const dist = Math.hypot(px - cx, py - cy);
+
+        // Width envelope: narrow stem at t=0, full vane around t=0.35, tapered tip at t=1
+        const profile = Math.sin(Math.pow(t, 0.72) * Math.PI);
+        const radius = baseWidth * (0.18 + 0.85 * profile);
+
+        return {
+          normDist: dist / (radius + 1e-5),
+          t,
+          centerDist: dist
+        };
+      }
+
+      function initAmbientDust() {
+        ambientDust.length = 0;
+        const count = width < 640 ? 48 : 85;
+        const glyphs = ['·', '.', ':', '~', '^', '+', '*'];
+        for (let i = 0; i < count; i++) {
+          ambientDust.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 8,
+            vy: -4 - Math.random() * 10,
+            char: glyphs[Math.floor(Math.random() * glyphs.length)],
+            alpha: 0.14 + Math.random() * 0.35,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function spawnPetals(originX, originY, count, burst = false) {
+        const petalChars = ['~', '^', '*', '7', 'J', 'Y', ':', '.', '?', '!'];
+        for (let i = 0; i < count; i++) {
+          const angle = burst
+            ? (Math.random() * Math.PI * 2)
+            : (-Math.PI * 0.8 + Math.random() * Math.PI * 0.9);
+          const speed = burst
+            ? (35 + Math.random() * 115)
+            : (15 + Math.random() * 45);
+
+          floatingPetals.push({
+            x: originX + (Math.random() - 0.5) * 18,
+            y: originY + (Math.random() - 0.5) * 18,
+            vx: Math.cos(angle) * speed - (burst ? 18 : 0),
+            vy: Math.sin(angle) * speed - 12,
+            swayFreq: 1.5 + Math.random() * 2.5,
+            swayAmp: 12 + Math.random() * 22,
+            phase: Math.random() * Math.PI * 2,
+            life: 1.0,
+            decay: 0.16 + Math.random() * 0.18,
+            char: petalChars[Math.floor(Math.random() * petalChars.length)],
+            bright: Math.random() > 0.35
+          });
+        }
+        if (floatingPetals.length > 260) {
+          floatingPetals.splice(0, floatingPetals.length - 260);
+        }
+      }
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Fine-grained character grid so facial profile, hair strands, and feather barbs read crisply
+        if (width < 480) {
+          fontSize = 8.2;
+          cellW = 5.1;
+          cellH = 8.6;
+        } else if (width < 900) {
+          fontSize = 9.2;
+          cellW = 5.9;
+          cellH = 9.8;
+        } else {
+          fontSize = 10.2;
+          cellW = 6.5;
+          cellH = 10.8;
+        }
+
+        cols = Math.ceil(width / cellW);
+        rows = Math.ceil(height / cellH);
+
+        if (ambientDust.length === 0) {
+          initAmbientDust();
+        }
+      }
+
+      function getFigureLayout() {
+        const isMobile = width < 640;
+        return {
+          centerX: isMobile ? width * 0.55 : width * 0.59,
+          centerY: isMobile ? height * 0.39 : height * 0.48,
+          scale: Math.min(width * (isMobile ? 0.90 : 0.70), height * (isMobile ? 0.64 : 0.85))
+        };
+      }
+
+      function getFlowerAnchor() {
+        const layout = getFigureLayout();
+        const reachX = -0.185 - bloomProgress * 0.08;
+        const reachY = 0.012 - bloomProgress * 0.025 + Math.sin(pulseTime * 1.6) * 0.007;
+
+        return {
+          x: layout.centerX + reachX * layout.scale,
+          y: layout.centerY + reachY * layout.scale,
+          scale: layout.scale
+        };
+      }
+
+      /**
+       * Evaluates the ASCII brightness density [0..1] for the angel girl & blooming flower.
+       * Sculpted with:
+       *  1. Anatomical multi-tiered wings (arched wing bones + 11 distinct primary/secondary feathers)
+       *  2. Tender childlike profile facing left (forehead, little nose, lips, chin, downcast eye)
+       *  3. Silky flowing hair with bangs, hair ribbon, and negative-space contour separation
+       *  4. Graceful fitted bodice, puff sleeve, waist sash, and pleated flowing skirt
+       *  5. Gentle cupped hands offering a blooming multi-layered rose
+       */
+      function evaluateAngelScene(nx, ny, t, bloom) {
+        let density = 0;
+
+        const breath = Math.sin(t * 1.5);
+        const wingBeat = breath * 0.015;
+        const nVal = smoothNoise(nx * 16 + t * 0.3, ny * 16 - t * 0.2);
+        const fineGrain = hash2D(Math.floor(nx * 210), Math.floor(ny * 210));
+
+        // Subtle forward lean as she offers the flower
+        const leanX = -bloom * 0.014;
+        const headBobY = breath * 0.004 + bloom * 0.006;
+
+        // =========================================================
+        // 1. LAYERED FEATHERED ANGEL WINGS (Background Layer)
+        // =========================================================
+        // --- A. Left/Upper Sweeping Wing (reaching high & left) ---
+        {
+          const shoulderX = 0.015 + leanX * 0.5;
+          const shoulderY = -0.045 + breath * 0.004;
+          const wristX = -0.145;
+          const wristY = -0.225 + wingBeat * 0.7;
+          const tipX = -0.355;
+          const tipY = -0.345 + wingBeat * 1.3;
+
+          // Primary flight feathers fanned along the upper wing span
+          const leftFeathers = [
+            { ax: -0.14, ay: -0.21, bx: -0.355, by: -0.345 + wingBeat * 1.3, w: 0.023, c: 0.018 },
+            { ax: -0.12, ay: -0.19, bx: -0.335, by: -0.285 + wingBeat * 1.15, w: 0.024, c: 0.016 },
+            { ax: -0.10, ay: -0.17, bx: -0.305, by: -0.225 + wingBeat * 1.0, w: 0.024, c: 0.014 },
+            { ax: -0.08, ay: -0.145, bx: -0.268, by: -0.168 + wingBeat * 0.85, w: 0.023, c: 0.012 },
+            { ax: -0.06, ay: -0.12, bx: -0.225, by: -0.115 + wingBeat * 0.7, w: 0.022, c: 0.010 },
+            { ax: -0.04, ay: -0.095, bx: -0.180, by: -0.072 + wingBeat * 0.55, w: 0.020, c: 0.008 },
+            { ax: -0.02, ay: -0.075, bx: -0.135, by: -0.038 + wingBeat * 0.4, w: 0.018, c: 0.006 }
+          ];
+
+          for (let i = 0; i < leftFeathers.length; i++) {
+            const f = leftFeathers[i];
+            const res = sdFeather(nx, ny, f.ax, f.ay, f.bx, f.by, f.w, f.c);
+            if (res.normDist < 1.0) {
+              // Bright central shaft + luminous outer vane edge, darker shadow groove at the very rim
+              const shaft = Math.exp(-Math.pow(res.normDist * 3.2, 2)) * 0.25;
+              const bodyShade = (1.0 - Math.pow(res.normDist, 1.7)) * (0.68 + 0.25 * (1.0 - res.t));
+              // Darken the outermost 15% of each feather so overlapping feathers stay visually separated!
+              const rimShadow = res.normDist > 0.84 ? 0.42 : 1.0;
+              let fVal = (bodyShade + shaft) * rimShadow * (0.85 + nVal * 0.28);
+
+              // Stippled airy feather tips
+              if (res.t > 0.82 && fineGrain > (1.0 - res.t) * 5.2) {
+                fVal *= 0.35;
+              }
+              density = Math.max(density, fVal);
+            }
+          }
+
+          // Upper covert plume & luminous wing arch bone
+          const covert1 = sdEllipse(nx, ny, -0.095, -0.145 + wingBeat * 0.5, 0.115, 0.048, 0.76);
+          if (covert1 < 1.0) {
+            const cVal = (1.0 - covert1 * covert1) * 0.86 * (0.85 + nVal * 0.25);
+            density = Math.max(density, cVal);
+          }
+
+          const arch1 = sdSegment(nx, ny, shoulderX, shoulderY, wristX, wristY);
+          const arch2 = sdSegment(nx, ny, wristX, wristY, tipX, tipY);
+          const archDist = Math.min(arch1, arch2);
+          if (archDist < 0.018) {
+            density = Math.max(density, (1.0 - archDist / 0.018) * 0.98);
+          }
+        }
+
+        // --- B. Right/Back Sweeping Wing (arching gracefully upward behind her) ---
+        {
+          const shoulderX = 0.032 + leanX * 0.4;
+          const shoulderY = -0.045 + breath * 0.004;
+          const wristX = 0.145;
+          const wristY = -0.215 - wingBeat * 0.6;
+          const tipX = 0.265;
+          const tipY = -0.355 - wingBeat * 1.1;
+
+          const rightFeathers = [
+            { ax: 0.135, ay: -0.20, bx: 0.265, by: -0.355 - wingBeat * 1.1, w: 0.022, c: -0.016 },
+            { ax: 0.125, ay: -0.175, bx: 0.268, by: -0.295 - wingBeat * 0.95, w: 0.023, c: -0.015 },
+            { ax: 0.112, ay: -0.15, bx: 0.258, by: -0.235 - wingBeat * 0.8, w: 0.023, c: -0.014 },
+            { ax: 0.098, ay: -0.125, bx: 0.238, by: -0.175 - wingBeat * 0.65, w: 0.022, c: -0.012 },
+            { ax: 0.082, ay: -0.10, bx: 0.210, by: -0.120 - wingBeat * 0.5, w: 0.020, c: -0.010 },
+            { ax: 0.065, ay: -0.075, bx: 0.175, by: -0.070 - wingBeat * 0.35, w: 0.018, c: -0.008 }
+          ];
+
+          for (let i = 0; i < rightFeathers.length; i++) {
+            const f = rightFeathers[i];
+            const res = sdFeather(nx, ny, f.ax, f.ay, f.bx, f.by, f.w, f.c);
+            if (res.normDist < 1.0) {
+              const shaft = Math.exp(-Math.pow(res.normDist * 3.2, 2)) * 0.22;
+              const bodyShade = (1.0 - Math.pow(res.normDist, 1.7)) * (0.65 + 0.24 * (1.0 - res.t));
+              const rimShadow = res.normDist > 0.84 ? 0.42 : 1.0;
+              let fVal = (bodyShade + shaft) * rimShadow * (0.85 + nVal * 0.28);
+
+              if (res.t > 0.82 && fineGrain > (1.0 - res.t) * 5.2) {
+                fVal *= 0.35;
+              }
+              density = Math.max(density, fVal);
+            }
+          }
+
+          const covert2 = sdEllipse(nx, ny, 0.095, -0.135 - wingBeat * 0.45, 0.105, 0.044, -0.92);
+          if (covert2 < 1.0) {
+            density = Math.max(density, (1.0 - covert2 * covert2) * 0.84);
+          }
+
+          const arch1 = sdSegment(nx, ny, shoulderX, shoulderY, wristX, wristY);
+          const arch2 = sdSegment(nx, ny, wristX, wristY, tipX, tipY);
+          const archDist = Math.min(arch1, arch2);
+          if (archDist < 0.017) {
+            density = Math.max(density, (1.0 - archDist / 0.017) * 0.96);
+          }
+        }
+
+        // =========================================================
+        // 2. FLOWING SILK HAIR & RIBBON (Behind & Framing Head)
+        // =========================================================
+        const headX = -0.028 + leanX;
+        const headY = -0.122 + headBobY;
+
+        {
+          const hairSway = Math.sin(ny * 26 + t * 1.7) * 0.010;
+          // Crown volume & back locks flowing down past her shoulders
+          const crownHair = sdEllipse(nx, ny, headX + 0.014, headY - 0.008, 0.052, 0.056, -0.18);
+          const backLock1 = sdFeather(
+            nx, ny,
+            headX + 0.028, headY - 0.015,
+            headX + 0.088 + hairSway, headY + 0.145,
+            0.036, 0.018
+          );
+          const backLock2 = sdFeather(
+            nx, ny,
+            headX + 0.016, headY + 0.005,
+            headX + 0.058 + hairSway * 0.8, headY + 0.155,
+            0.030, 0.014
+          );
+
+          if (crownHair < 1.0) {
+            const strandWave = 0.72 + 0.28 * Math.sin((nx * 65 + ny * 35) + t * 1.2);
+            density = Math.max(density, (1.0 - crownHair * crownHair) * 0.82 * strandWave);
+          }
+
+          if (backLock1.normDist < 1.0) {
+            const wave = 0.72 + 0.28 * Math.sin(backLock1.t * 16 + nx * 70);
+            const rim = backLock1.normDist > 0.85 ? 0.45 : 1.0;
+            density = Math.max(density, (1.0 - backLock1.normDist) * 0.86 * wave * rim);
+          }
+
+          if (backLock2.normDist < 1.0) {
+            const wave = 0.74 + 0.26 * Math.cos(backLock2.t * 14 - nx * 65);
+            const rim = backLock2.normDist > 0.85 ? 0.45 : 1.0;
+            density = Math.max(density, (1.0 - backLock2.normDist) * 0.84 * wave * rim);
+          }
+
+          // Delicate hair bow / ribbon tied at the back of her crown
+          const bowX = headX + 0.044;
+          const bowY = headY - 0.012;
+          const bowLoop1 = sdEllipse(nx, ny, bowX + 0.012, bowY - 0.008, 0.016, 0.008, -0.45);
+          const bowLoop2 = sdEllipse(nx, ny, bowX + 0.014, bowY + 0.008, 0.016, 0.008, 0.45);
+          const bowTail = sdSegment(nx, ny, bowX + 0.006, bowY, bowX + 0.032 + hairSway * 0.5, bowY + 0.042);
+          if (bowLoop1 < 1.0) density = Math.max(density, (1.0 - bowLoop1) * 0.96);
+          if (bowLoop2 < 1.0) density = Math.max(density, (1.0 - bowLoop2) * 0.96);
+          if (bowTail < 0.0055) density = Math.max(density, (1.0 - bowTail / 0.0055) * 0.92);
+        }
+
+        // =========================================================
+        // 3. EXPRESSIVE CHILDLIKE PROFILE FACE, NECK & HALO
+        // =========================================================
+        {
+          // Slender neck connecting head to dress collar
+          const neck = sdSegment(nx, ny, headX + 0.008, headY + 0.032, headX + 0.014, headY + 0.068);
+          if (neck < 0.017) {
+            const nShade = (1.0 - neck / 0.017) * 0.78;
+            density = Math.max(density, nShade);
+          }
+
+          // Main cranium & soft cheek
+          const cranium = sdEllipse(nx, ny, headX + 0.003, headY - 0.002, 0.039, 0.045, -0.14);
+          // Delicate childlike button nose facing left (-x)
+          const nose = sdEllipse(nx, ny, headX - 0.039, headY + 0.007, 0.011, 0.0075, -0.25);
+          // Soft upper/lower lips & rounded chin
+          const lips = sdEllipse(nx, ny, headX - 0.033, headY + 0.022, 0.009, 0.0065, -0.1);
+          const chin = sdEllipse(nx, ny, headX - 0.021, headY + 0.033, 0.016, 0.012, -0.2);
+
+          // Combine facial profile primitives smoothly
+          const faceField = Math.min(cranium, nose * 0.96, lips * 0.98, chin * 0.96);
+
+          if (faceField < 1.02) {
+            // Clear negative-space halo/contour around the face so hair/wings never blur her profile!
+            if (faceField > 0.92) {
+              density *= 0.18;
+            } else {
+              // Luminous front-lit skin shading (brightest along forehead, nose bridge, and cheek)
+              const frontLight = smoothstep(headX + 0.025, headX - 0.042, nx);
+              let faceVal = 0.64 + frontLight * 0.34;
+
+              // Soft rosy cheek glow
+              const cheekDist = Math.hypot(nx - (headX - 0.016), ny - (headY + 0.014));
+              if (cheekDist < 0.014) {
+                faceVal = Math.min(1.0, faceVal + (1.0 - cheekDist / 0.014) * 0.16);
+              }
+
+              // Tender downcast eye & curved eyelash looking lovingly toward the flower
+              const eyeArc = sdEllipse(nx, ny, headX - 0.021, headY - 0.002, 0.011, 0.0055, 0.18);
+              if (Math.abs(eyeArc - 1.0) < 0.24 && ny >= headY - 0.003) {
+                faceVal *= 0.22; // Crisp dark eyelash line
+              }
+
+              // Subtle gentle smile crease
+              const smileDist = Math.hypot(nx - (headX - 0.029), ny - (headY + 0.023));
+              if (smileDist < 0.0055) {
+                faceVal *= 0.45;
+              }
+
+              density = Math.max(density * 0.25, faceVal);
+            }
+          }
+
+          // Sweeping front bangs framing her forehead & temple (with clean gap over the face)
+          const bangs1 = sdFeather(
+            nx, ny,
+            headX - 0.005, headY - 0.042,
+            headX - 0.034, headY - 0.012,
+            0.013, -0.005
+          );
+          const sideLock = sdFeather(
+            nx, ny,
+            headX + 0.008, headY - 0.030,
+            headX + 0.002, headY + 0.046,
+            0.014, 0.006
+          );
+
+          if (bangs1.normDist < 1.0) {
+            const rim = bangs1.normDist > 0.82 ? 0.3 : 1.0;
+            density = Math.max(density * 0.4, (1.0 - bangs1.normDist * 0.6) * 0.92 * rim);
+          }
+          if (sideLock.normDist < 1.0) {
+            const rim = sideLock.normDist > 0.80 ? 0.25 : 1.0;
+            density = Math.max(density * 0.35, (1.0 - sideLock.normDist * 0.65) * 0.90 * rim);
+          }
+
+          // Luminous Floating Halo above her crown
+          const haloX = headX + 0.008;
+          const haloY = headY - 0.068 + Math.sin(t * 2.1) * 0.004;
+          const haloRing = sdEllipse(nx, ny, haloX, haloY, 0.048, 0.013, -0.10);
+          const ringDist = Math.abs(haloRing - 1.0);
+          if (ringDist < 0.24) {
+            const haloGlow = (1.0 - ringDist / 0.24) * (0.88 + 0.12 * Math.sin(t * 3.0));
+            density = Math.max(density, haloGlow);
+          }
+        }
+
+        // =========================================================
+        // 4. GRACEFUL ANGEL GOWN, PUFF SLEEVE, WAIST SASH & FOLDS
+        // =========================================================
+        {
+          const neckBaseX = headX + 0.014;
+          const neckBaseY = headY + 0.064;
+          const waistX = 0.004 + leanX * 0.6;
+          const waistY = 0.055;
+
+          // Fitted upper bodice
+          if (ny >= neckBaseY - 0.005 && ny <= waistY + 0.01) {
+            const bt = (ny - neckBaseY) / (waistY - neckBaseY + 1e-5);
+            const bx = neckBaseX + (waistX - neckBaseX) * bt;
+            const halfW = 0.036 - bt * 0.006;
+            const dx = Math.abs(nx - bx);
+
+            if (dx < halfW) {
+              const shade = (1.0 - Math.pow(dx / halfW, 2.0)) * (0.82 - (nx - bx) * 3.0);
+              // Delicate collar trim near top
+              const collar = bt < 0.16 ? 0.16 : 0;
+              density = Math.max(density, Math.min(0.98, shade + collar));
+            }
+          }
+
+          // Waist ribbon sash + fluttering ribbon tails
+          const sash = sdSegment(nx, ny, waistX - 0.031, waistY, waistX + 0.031, waistY + 0.004);
+          if (sash < 0.008) {
+            density = Math.max(density, (1.0 - sash / 0.008) * 0.98);
+          }
+          const ribbonSway = Math.sin(t * 2.0) * 0.012;
+          const tail1 = sdSegment(nx, ny, waistX + 0.022, waistY + 0.003, waistX + 0.058 + ribbonSway, waistY + 0.095);
+          const tail2 = sdSegment(nx, ny, waistX + 0.026, waistY + 0.003, waistX + 0.072 + ribbonSway * 1.2, waistY + 0.082);
+          if (tail1 < 0.005) density = Math.max(density, (1.0 - tail1 / 0.005) * 0.85);
+          if (tail2 < 0.0045) density = Math.max(density, (1.0 - tail2 / 0.0045) * 0.80);
+
+          // Sweeping pleated skirt descending and trailing softly at the hem
+          if (ny >= waistY && ny <= 0.43) {
+            const progress = (ny - waistY) / (0.43 - waistY);
+            const sway = Math.sin(progress * 4.5 - t * 1.4) * 0.016 * progress;
+            // Gentle graceful curve toward bottom-left/center
+            const skirtCenterX = waistX - Math.pow(progress, 1.35) * 0.052 + sway;
+            const skirtHalfWidth = 0.031 + Math.pow(progress, 0.92) * 0.092;
+            const dx = Math.abs(nx - skirtCenterX);
+
+            if (dx < skirtHalfWidth) {
+              // Sculpted vertical drapery pleats (5 distinct silk folds)
+              const normX = (nx - skirtCenterX) / (skirtHalfWidth + 1e-5);
+              const pleatAngle = normX * Math.PI * 4.5 + Math.sin(progress * 3.0) * 0.4;
+              const pleats = 0.62 + 0.38 * Math.cos(pleatAngle);
+
+              // Airy trailing hem fade
+              const bottomFade = progress > 0.66 ? Math.max(0, 1.0 - (progress - 0.66) / 0.34) : 1.0;
+              const edgeSoft = 1.0 - Math.pow(Math.abs(normX), 2.1);
+
+              let dressVal = edgeSoft * pleats * bottomFade * 0.95;
+              if (bottomFade < 0.65 && fineGrain > bottomFade * 1.35) {
+                dressVal *= 0.22;
+              }
+              density = Math.max(density, dressVal);
+            }
+          }
+        }
+
+        // =========================================================
+        // 5. TENDER OUTSTRETCHED ARMS, PUFF SLEEVE & CUPPED HANDS
+        // =========================================================
+        const flowerX = -0.185 - bloom * 0.080;
+        const flowerY = 0.012 - bloom * 0.025 + breath * 0.007;
+
+        {
+          const shoulderX = -0.015 + leanX * 0.7;
+          const shoulderY = -0.042 + breath * 0.004;
+          const elbowX = -0.088 - bloom * 0.028;
+          const elbowY = 0.026 - bloom * 0.008;
+          const handX = flowerX + 0.024;
+          const handY = flowerY + 0.032;
+
+          // Clear subtle dark outline around the near arm so it stands out cleanly against her dress!
+          const upperArm = sdSegment(nx, ny, shoulderX, shoulderY, elbowX, elbowY);
+          const foreArm = sdSegment(nx, ny, elbowX, elbowY, handX, handY);
+          const backArm = sdSegment(nx, ny, shoulderX - 0.014, shoulderY + 0.006, handX - 0.006, handY - 0.004);
+
+          const nearArmDist = Math.min(upperArm, foreArm);
+          if (nearArmDist < 0.022) {
+            if (nearArmDist > 0.0165) {
+              density *= 0.25; // Crisp edge separation over gown
+            } else {
+              const armShade = (1.0 - nearArmDist / 0.0165) * 0.45 + 0.50;
+              density = Math.max(density * 0.3, armShade);
+            }
+          }
+
+          if (backArm < 0.014) {
+            density = Math.max(density, (1.0 - backArm / 0.014) * 0.74);
+          }
+
+          // Delicate puff sleeve at the shoulder
+          const puffSleeve = sdEllipse(nx, ny, shoulderX - 0.014, shoulderY + 0.012, 0.026, 0.019, -0.55);
+          if (puffSleeve < 1.0) {
+            if (puffSleeve > 0.86) {
+              density *= 0.3;
+            } else {
+              density = Math.max(density, (1.0 - puffSleeve * 0.6) * 0.94);
+            }
+          }
+
+          // Cupped hands gently holding the flower stem
+          const hands = sdEllipse(nx, ny, handX, handY, 0.021, 0.013, -0.35);
+          if (hands < 1.0) {
+            density = Math.max(density, (1.0 - hands * 0.55) * 0.96);
+          }
+        }
+
+        // =========================================================
+        // 6. BLOOMING ASCII ROSE (Stem, Leaves & Unfurling Petals)
+        // =========================================================
+        {
+          const stemTopX = flowerX;
+          const stemTopY = flowerY + 0.014;
+          const stemBotX = flowerX + 0.046;
+          const stemBotY = flowerY + 0.132;
+          const stemDist = sdSegment(nx, ny, stemTopX, stemTopY, stemBotX, stemBotY);
+          if (stemDist < 0.0075) {
+            density = Math.max(density, (1.0 - stemDist / 0.0075) * 0.88);
+          }
+
+          // Two graceful leaves along the stem
+          const leaf1 = sdEllipse(nx, ny, flowerX + 0.003, flowerY + 0.066, 0.025, 0.0085, -0.55);
+          const leaf2 = sdEllipse(nx, ny, flowerX + 0.040, flowerY + 0.084, 0.023, 0.008, 0.45);
+          if (leaf1 < 1.0) density = Math.max(density, (1.0 - leaf1) * 0.85);
+          if (leaf2 < 1.0) density = Math.max(density, (1.0 - leaf2) * 0.85);
+
+          // Blossom Head (bud -> full multi-layered rose)
+          const dx = nx - flowerX;
+          const dy = ny - flowerY;
+          const r = Math.sqrt(dx * dx + dy * dy);
+          const theta = Math.atan2(dy, dx);
+
+          const maxRadius = 0.030 + bloom * 0.064;
+
+          if (r < maxRadius * 1.7) {
+            // Soft luminous aura around the flower
+            const glow = Math.max(0, 1.0 - r / (maxRadius * 1.7));
+            const pulseGlow = 0.15 + 0.08 * Math.sin(t * 3.0);
+            density = Math.max(density, glow * pulseGlow);
+
+            const petalCount = bloom > 0.2 ? 6 : 3;
+            const petalSpin = t * 0.25 + bloom * 0.85;
+            const petalShape = Math.cos(theta * petalCount + petalSpin) * 0.24 * (0.3 + bloom * 0.7);
+            const innerLayer = Math.cos(theta * 5 - petalSpin * 1.4) * 0.18 * bloom;
+
+            const outerRadius = maxRadius * (0.85 + petalShape);
+            const midRadius = maxRadius * 0.62 * (0.88 + innerLayer);
+            const coreRadius = maxRadius * 0.27;
+
+            if (r < outerRadius) {
+              const edgeRing = 1.0 - Math.abs(r - outerRadius * 0.82) / (outerRadius * 0.34);
+              let flowerVal = 0.56 + Math.max(0, edgeRing) * 0.44;
+
+              if (r < midRadius) {
+                const midRing = 1.0 - Math.abs(r - midRadius * 0.75) / (midRadius * 0.34);
+                flowerVal = Math.max(flowerVal, 0.70 + Math.max(0, midRing) * 0.30);
+              }
+              if (r < coreRadius) {
+                flowerVal = 1.0;
+              }
+              density = Math.max(density, Math.min(1.0, flowerVal));
+            }
+          }
+        }
+
+        return Math.min(1.0, Math.max(0.0, density));
+      }
+
+      function triggerBloom(forceReplay = false) {
+        if (forceReplay) {
+          bloomProgress = 0.02;
+          isBloomed = true;
+          targetBloom = 1;
+        } else if (!isBloomed) {
+          isBloomed = true;
+          targetBloom = 1;
+        } else {
+          const anchor = getFlowerAnchor();
+          spawnPetals(anchor.x, anchor.y, 26, true);
+          return;
+        }
+
+        promptText.textContent = 'For you, Khushi — tap anywhere for more petals';
+        setTimeout(() => {
+          promptBadge.style.opacity = '0.55';
+        }, 2500);
+
+        storyCaption.textContent = 'She reaches out and places a blooming flower in your hands.';
+
+        const anchor = getFlowerAnchor();
+        spawnPetals(anchor.x, anchor.y, 38, true);
+      }
+
+      function render(now) {
+        const dt = Math.min(0.05, (now - lastTimestamp) / 1000);
+        lastTimestamp = now;
+        pulseTime += dt;
+
+        bloomProgress += (targetBloom - bloomProgress) * Math.min(1, dt * 2.2);
+
+        if (isBloomed && bloomProgress > 0.75 && Math.random() < dt * 2.6) {
+          const anchor = getFlowerAnchor();
+          spawnPetals(anchor.x, anchor.y, 1, false);
+        }
+
+        ctx.fillStyle = BG_COLOR;
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.font = `600 ${fontSize}px "JetBrains Mono", "Courier New", monospace`;
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center';
+
+        // 1. Ambient Floating ASCII Stardust
+        for (let i = 0; i < ambientDust.length; i++) {
+          const p = ambientDust[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const twinkle = 0.65 + 0.35 * Math.sin(pulseTime * 2.2 + p.phase);
+          ctx.fillStyle = `rgba(${FG_RGB}, ${(p.alpha * twinkle).toFixed(3)})`;
+          ctx.fillText(p.char, p.x, p.y);
+        }
+
+        // 2. Render Angel Girl & Blooming Flower ASCII Grid
+        const layout = getFigureLayout();
+        const figCenterX = layout.centerX;
+        const figCenterY = layout.centerY;
+        const figScale = layout.scale;
+
+        const minCol = Math.max(0, Math.floor((figCenterX - figScale * 0.62) / cellW));
+        const maxCol = Math.min(cols - 1, Math.ceil((figCenterX + figScale * 0.52) / cellW));
+        const minRow = Math.max(0, Math.floor((figCenterY - figScale * 0.55) / cellH));
+        const maxRow = Math.min(rows - 1, Math.ceil((figCenterY + figScale * 0.55) / cellH));
+
+        const buckets = [
+          { alpha: 0.38, items: [] },
+          { alpha: 0.62, items: [] },
+          { alpha: 0.84, items: [] },
+          { alpha: 0.98, items: [] }
+        ];
+
+        for (let r = minRow; r <= maxRow; r++) {
+          const py = (r + 0.5) * cellH;
+          const ny = (py - figCenterY) / figScale;
+
+          for (let c = minCol; c <= maxCol; c++) {
+            const px = (c + 0.5) * cellW;
+            const nx = (px - figCenterX) / figScale;
+
+            let val = evaluateAngelScene(nx, ny, pulseTime, bloomProgress);
+
+            if (pointer.active) {
+              const pdx = px - pointer.x;
+              const pdy = py - pointer.y;
+              const pDistSq = pdx * pdx + pdy * pdy;
+              if (pDistSq < 6400 && val > 0.04) {
+                val = Math.min(1.0, val + (1 - pDistSq / 6400) * 0.22);
+              }
+            }
+
+            if (val > 0.055) {
+              const charIdx = Math.min(RAMP_LEN - 1, Math.max(1, Math.floor(val * (RAMP_LEN - 0.01))));
+              const ch = DENSITY_RAMP[charIdx];
+
+              const bucketIdx = val < 0.32 ? 0 : val < 0.58 ? 1 : val < 0.82 ? 2 : 3;
+              buckets[bucketIdx].items.push(ch, px, py);
+            }
+          }
+        }
+
+        for (let b = 0; b < buckets.length; b++) {
+          const bucket = buckets[b];
+          if (bucket.items.length === 0) continue;
+          ctx.fillStyle = `rgba(${FG_RGB}, ${bucket.alpha})`;
+          for (let i = 0; i < bucket.items.length; i += 3) {
+            ctx.fillText(bucket.items[i], bucket.items[i + 1], bucket.items[i + 2]);
+          }
+        }
+
+        // 3. Drifting Glowing ASCII Petals & Sparkle Trail
+        for (let i = floatingPetals.length - 1; i >= 0; i--) {
+          const pt = floatingPetals[i];
+          pt.life -= pt.decay * dt;
+          if (pt.life <= 0) {
+            floatingPetals.splice(i, 1);
+            continue;
+          }
+
+          pt.x += (pt.vx + Math.cos(pulseTime * pt.swayFreq + pt.phase) * pt.swayAmp) * dt;
+          pt.y += pt.vy * dt;
+          pt.vx *= 0.985;
+          pt.vy *= 0.985;
+
+          const alpha = Math.min(1, pt.life * (pt.bright ? 0.95 : 0.65));
+          ctx.fillStyle = `rgba(${FG_RGB}, ${alpha.toFixed(3)})`;
+          ctx.fillText(pt.char, pt.x, pt.y);
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      function handlePointerMove(clientX, clientY) {
+        pointer.x = clientX;
+        pointer.y = clientY;
+        pointer.active = true;
+
+        const now = performance.now();
+        if (now - pointer.lastSpawn > 32) {
+          spawnPetals(clientX, clientY, 2, false);
+          pointer.lastSpawn = now;
+        }
+      }
+
+      canvas.addEventListener('mousemove', (e) => {
+        handlePointerMove(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        pointer.active = false;
+      });
+
+      canvas.addEventListener('click', (e) => {
+        triggerBloom(false);
+        spawnPetals(e.clientX, e.clientY, 12, true);
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          handlePointerMove(t.clientX, t.clientY);
+          triggerBloom(false);
+          spawnPetals(t.clientX, t.clientY, 12, true);
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const t = e.touches[0];
+          handlePointerMove(t.clientX, t.clientY);
+        }
+      }, { passive: true });
+
+      scatterBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const anchor = getFlowerAnchor();
+        spawnPetals(anchor.x, anchor.y, 42, true);
+      });
+
+      replayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerBloom(true);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        requestAnimationFrame(render);
+      });
+    })();
+  </script>
+</body>
+</html>
